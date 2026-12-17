@@ -5,31 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday Bhooomiiii 💗</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- GSAP & Confetti CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Timeline, voice message, midnight lock and letter fix */
+    .timeline { max-width: 560px; margin: 0 auto; text-align: left; border-left: 2px solid var(--accent); }
+    .moment { position: relative; padding: 0 0 30px 26px; }
+    .moment::before { content: "💗"; position: absolute; left: -11px; top: 0; }
+    .moment time { color: var(--accent-soft); font-size: 0.85rem; }
+    .moment h3 { font-family: "Dancing Script", cursive; font-size: 1.6rem; }
+    .moment p { color: var(--text-muted); line-height: 1.6; }
+    #voice-note { width: min(420px, 100%); }
+    #lock-screen { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center;
+      background: radial-gradient(circle at center, #33143d, #120817); }
+    #lock-time { font-size: clamp(2rem, 9vw, 3.4rem); color: var(--accent-soft); }
+    .envelope-wrapper { transition: margin-top 0.8s ease; }
+    .envelope-wrapper.open { margin-top: 240px; }
+  </style>
 </head>
 <body>
 
-  <!-- Background Music (Put a file named music.mp3 in the same folder) -->
+  <!-- MIDNIGHT LOCK -->
+  <div id="lock-screen" class="hidden">
+    <h1 class="section-title">Not yet, Bhooomiiii 🤫</h1>
+    <p>Your surprise opens at midnight on 31 December</p>
+    <div id="lock-time"></div>
+  </div>
+
   <audio id="bg-music" loop>
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
-
-  <!-- Floating Music Toggle Button -->
   <button id="music-toggle" class="music-btn hidden" title="Toggle Music">🎵</button>
-
-  <!-- Ambient Floating Hearts Background -->
   <div id="hearts-bg"></div>
 
-  <!-- ==================== INTRO SCREEN ==================== -->
   <section id="intro-screen">
     <div class="intro-card">
       <p class="intro-tag">A Little Surprise For You</p>
@@ -39,26 +53,43 @@
     </div>
   </section>
 
-  <!-- ==================== MAIN WORLD ==================== -->
   <main id="main-world" class="hidden">
 
-    <!-- 1. LIVE TIME TOGETHER COUNTER -->
     <section class="section" id="counter-section">
       <h2 class="section-title">Every Second With You ✨</h2>
-      <p class="section-subtitle">Time since our story began</p>
+      <p class="section-subtitle">Since we met on 12 April 2026</p>
       <div class="counter-grid">
         <div class="time-box"><span id="days">0</span><label>Days</label></div>
         <div class="time-box"><span id="hours">0</span><label>Hours</label></div>
         <div class="time-box"><span id="minutes">0</span><label>Minutes</label></div>
         <div class="time-box"><span id="seconds">0</span><label>Seconds</label></div>
       </div>
+      <p class="section-subtitle" style="margin-top: 38px;">Lighting up the world since 31 December 2005 🎂</p>
+      <div class="counter-grid" style="grid-template-columns: repeat(auto-fit, minmax(75px, 120px));">
+        <div class="time-box"><span id="b-years">0</span><label>Years</label></div>
+        <div class="time-box"><span id="b-days">0</span><label>Days</label></div>
+        <div class="time-box"><span id="b-hours">0</span><label>Hours</label></div>
+        <div class="time-box"><span id="b-minutes">0</span><label>Minutes</label></div>
+        <div class="time-box"><span id="b-seconds">0</span><label>Seconds</label></div>
+      </div>
     </section>
 
-    <!-- 2. INTERACTIVE BIRTHDAY CAKE -->
+    <!-- OUR STORY: change the dates and words here -->
+    <section class="section">
+      <h2 class="section-title">Our Story So Far</h2>
+      <p class="section-subtitle">How we got here</p>
+      <div class="timeline">
+        <div class="moment"><h3>The day we met</h3><p>Write what you remember about that day.</p></div>
+        <div class="moment"><h3>Our first long talk</h3><p>What did you talk about?</p></div>
+        <div class="moment"><h3>Our first date</h3><p>Where did you go? What made you smile?</p></div>
+        <div class="moment"><h3>When I knew</h3><p>The moment you realised she was special.</p></div>
+        <div class="moment"><h3>Your 21st birthday</h3><p>And here we are. Many more to come.</p></div>
+      </div>
+    </section>
+
     <section class="section" id="cake-section">
       <h2 class="section-title">Make a Wish, Bhooomiiii 🎂</h2>
       <p class="section-subtitle" id="cake-instruction">Click each candle—or blow into your mic—to blow them out!</p>
-
       <div class="cake-wrapper">
         <div class="candles" id="candles-container">
           <div class="candle" data-lit="true"><div class="flame"></div></div>
@@ -72,7 +103,6 @@
         <div class="cake-bottom"></div>
         <div class="cake-plate"></div>
       </div>
-
       <div class="cake-controls">
         <button id="mic-btn" class="secondary-btn">🎤 Use Mic to Blow</button>
         <button id="relight-btn" class="secondary-btn hidden">🔥 Relight Candles</button>
@@ -80,11 +110,9 @@
       <p id="wish-message" class="wish-message hidden">🎉 Yay! May all your wishes come true, Bhooomiiii! 💖</p>
     </section>
 
-    <!-- 3. CLICK-TO-OPEN LOVE LETTER ENVELOPE -->
     <section class="section" id="letter-section">
       <h2 class="section-title">A Letter For You 💌</h2>
       <p class="section-subtitle">Tap the envelope to open it</p>
-
       <div class="envelope-wrapper" id="envelope">
         <div class="envelope-back"></div>
         <div class="letter-paper">
@@ -99,20 +127,22 @@
       </div>
     </section>
 
-    <!-- 4. FLIP-OVER POLAROID MEMORY WALL -->
+    <!-- VOICE MESSAGE: put voice.m4a in this folder -->
+    <section class="section">
+      <h2 class="section-title">Hear It From Me 🎙️</h2>
+      <p class="section-subtitle">Press play, Bhooomiiii</p>
+      <audio id="voice-note" controls preload="metadata" src="voice.m4a"></audio>
+    </section>
+
     <section class="section" id="memory-section">
       <h2 class="section-title">Our Polaroid Wall 📸</h2>
       <p class="section-subtitle">Click any photo to flip it and read the memory behind it</p>
-      <div class="polaroid-grid" id="polaroid-grid">
-        <!-- Populated automatically from script.js -->
-      </div>
+      <div class="polaroid-grid" id="polaroid-grid"></div>
     </section>
 
-    <!-- 5. REASONS I LOVE YOU JAR -->
     <section class="section" id="jar-section">
       <h2 class="section-title">Jar of Reasons I Love You 🫙</h2>
       <p class="section-subtitle">Tap the jar to pull out a note</p>
-
       <div class="jar-container">
         <div class="jar" id="love-jar" title="Click me!">
           <div class="jar-lid"></div>
@@ -121,7 +151,6 @@
             <div class="jar-hearts">💗 💖 💕 💓</div>
           </div>
         </div>
-
         <div class="reason-card" id="reason-card">
           <p id="reason-text">Tap the jar to reveal your first note ✨</p>
           <span id="reason-counter" class="reason-counter">0 / 0 unlocked</span>
@@ -129,11 +158,69 @@
       </div>
     </section>
 
+    <section class="section" id="gallery-section">
+      <h2 class="section-title">More of Us Together 💞</h2>
+      <p class="section-subtitle">Tap any photo to view it full screen</p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="section" id="fireworks-section">
+      <h2 class="section-title">One Last Surprise, Bhooomiiii 🎆</h2>
+      <p class="section-subtitle">Tap the button—or tap anywhere on the night sky—to launch fireworks!</p>
+      <div class="fireworks-box">
+        <canvas id="fireworks-canvas"></canvas>
+        <div class="fireworks-overlay">
+          <h3 id="finale-text">Happy Birthday, Bhooomiiii! 💗</h3>
+          <button id="launch-fw-btn" class="cta-button">🎆 Start Fireworks Show</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="lightbox" class="lightbox hidden">
+      <span id="lightbox-close">&times;</span>
+      <img id="lightbox-img" src="" alt="Memory" />
+      <p id="lightbox-caption"></p>
+    </div>
+
     <footer>
       <p>Made with all my heart for <span>Bhooomiiii</span> 💗</p>
     </footer>
   </main>
 
   <script src="script.js"></script>
+  <script>
+    (() => {
+      // Pause the music while the voice message plays
+      const voice = document.getElementById("voice-note");
+      const music = document.getElementById("bg-music");
+      let resume = false;
+      voice.addEventListener("play", () => { resume = !music.paused; music.pause(); });
+      const restore = () => { if (resume) music.play(); resume = false; };
+      voice.addEventListener("pause", restore);
+      voice.addEventListener("ended", restore);
+
+      // Midnight lock. Add ?preview to the address to skip it while testing
+      const target = new Date("2026-12-31T00:00:00").getTime();
+      if (Date.now() >= target || location.search.includes("preview")) return;
+      const lock = document.getElementById("lock-screen");
+      lock.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      let timer;
+      function tick() {
+        const left = Math.ceil((target - Date.now()) / 1000);
+        if (left <= 0) {
+          clearInterval(timer);
+          lock.classList.add("hidden");
+          document.body.style.overflow = "";
+          return;
+        }
+        const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24;
+        const m = Math.floor(left / 60) % 60;
+        document.getElementById("lock-time").textContent = `${d}d ${h}h ${m}m ${left % 60}s`;
+      }
+      timer = setInterval(tick, 1000);
+      tick();
+    })();
+  </script>
 </body>
 </html>
