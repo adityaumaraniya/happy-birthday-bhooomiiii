@@ -2,8 +2,11 @@
    CUSTOMIZE EVERYTHING FOR BHOOOMIIII RIGHT HERE
    ============================================================ */
 const CONFIG = {
-  // Format: YYYY-MM-DDTHH:MM:SS (When you met or started dating)
-  startDate: "2024-01-01T00:00:00",
+  // When you met: 12 April 2026
+  startDate: "2026-04-12T00:00:00",
+
+  // Her birthday: 31 December 2005
+  birthDate: "2005-12-31T00:00:00",
 
   // Your birthday love letter (appears with typewriter effect)
   letterText: `Happy Birthday to the most special person in my life! 💗
@@ -14,12 +17,12 @@ I hope this year brings you endless smiles, peace, and everything your heart wis
 
 Always yours 💕`,
 
-  // Your Polaroid memories (Replace image paths with your own photos, e.g. "images/photo1.jpg")
+  // Polaroid memories (Replace image paths with your own photos, e.g. "photo1.jpg")
   memories: [
     {
       image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600",
       caption: "My Favorite Smile",
-      date: "Day One",
+      date: "12 April 2026",
       location: "Where it all started",
       note: "The moment I realized how effortlessly you make everything better."
     },
@@ -49,6 +52,14 @@ Always yours 💕`,
     "How every boring day becomes fun the moment you're there.",
     "The way you understand me even when I don't say a word.",
     "Because you're unapologetically, wonderfully Bhooomiiii. 💗"
+  ],
+
+  // Extra photos for the Gallery Grid (add as many lines as you want)
+  galleryPhotos: [
+    { src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600", caption: "Us 💕" },
+    { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600", caption: "My favorite day" },
+    { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600", caption: "Always smiling" },
+    { src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600", caption: "Best memories" }
   ]
 };
 
@@ -97,14 +108,11 @@ const bgMusic = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 
 enterBtn.addEventListener("click", () => {
-  // Play and smoothly fade in music if music.mp3 exists
   bgMusic.volume = 0;
   bgMusic.play().then(() => {
     musicToggle.classList.remove("hidden");
     gsap.to(bgMusic, { volume: 0.5, duration: 2.5 });
-  }).catch(() => {
-    // No music.mp3 added yet — ignore silently
-  });
+  }).catch(() => {});
 
   confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
 
@@ -115,6 +123,7 @@ enterBtn.addEventListener("click", () => {
     onComplete: () => {
       introScreen.classList.add("hidden");
       mainWorld.classList.remove("hidden");
+      resizeFwCanvas();
       gsap.from(".section", {
         opacity: 0,
         y: 35,
@@ -137,16 +146,35 @@ musicToggle.addEventListener("click", () => {
 });
 
 /* ============================================================
-   3. LIVE "TIME TOGETHER" COUNTER
+   3. LIVE COUNTERS (TIME TOGETHER + HER AGE)
    ============================================================ */
 function updateCounter() {
+  const now = new Date();
+
+  // Counter 1: Time since 12 April 2026
   const start = new Date(CONFIG.startDate).getTime();
-  const diff = Math.max(0, Date.now() - start);
+  const diff = Math.max(0, now.getTime() - start);
 
   document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
   document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
   document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
   document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+
+  // Counter 2: Time since 31 December 2005
+  const birth = new Date(CONFIG.birthDate);
+  let years = now.getFullYear() - birth.getFullYear();
+  let lastBirthday = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
+  if (now < lastBirthday) {
+    years--;
+    lastBirthday = new Date(now.getFullYear() - 1, birth.getMonth(), birth.getDate());
+  }
+  const bDiff = now - lastBirthday;
+
+  document.getElementById("b-years").textContent = years;
+  document.getElementById("b-days").textContent = Math.floor(bDiff / (1000 * 60 * 60 * 24));
+  document.getElementById("b-hours").textContent = Math.floor((bDiff / (1000 * 60 * 60)) % 24);
+  document.getElementById("b-minutes").textContent = Math.floor((bDiff / (1000 * 60)) % 60);
+  document.getElementById("b-seconds").textContent = Math.floor((bDiff / 1000) % 60);
 }
 setInterval(updateCounter, 1000);
 updateCounter();
@@ -288,4 +316,114 @@ loveJar.addEventListener("click", () => {
 
   reasonText.textContent = `"${note}"`;
   reasonCounter.textContent = `${unlocked.size} / ${CONFIG.reasons.length} unlocked`;
+});
+
+/* ============================================================
+   8. MORE PHOTOS GALLERY & FULLSCREEN LIGHTBOX
+   ============================================================ */
+const galleryGrid = document.getElementById("gallery-grid");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+
+CONFIG.galleryPhotos.forEach((photo) => {
+  const item = document.createElement("div");
+  item.className = "gallery-item";
+  item.innerHTML = `<img src="${photo.src}" alt="${photo.caption}" loading="lazy" />`;
+  item.addEventListener("click", () => {
+    lightboxImg.src = photo.src;
+    lightboxCaption.textContent = photo.caption;
+    lightbox.classList.remove("hidden");
+  });
+  galleryGrid.appendChild(item);
+});
+
+lightboxClose.addEventListener("click", () => lightbox.classList.add("hidden"));
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) lightbox.classList.add("hidden");
+});
+
+/* ============================================================
+   9. INTERACTIVE FIREWORKS FINALE
+   ============================================================ */
+const fwCanvas = document.getElementById("fireworks-canvas");
+const fwCtx = fwCanvas.getContext("2d");
+const launchBtn = document.getElementById("launch-fw-btn");
+let particles = [];
+let autoFireworks = null;
+
+function resizeFwCanvas() {
+  const rect = fwCanvas.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    fwCanvas.width = rect.width;
+    fwCanvas.height = rect.height;
+  }
+}
+window.addEventListener("resize", resizeFwCanvas);
+
+function spawnFirework(x, y) {
+  if (fwCanvas.width === 0 || fwCanvas.height === 0) resizeFwCanvas();
+  const colors = ["#ff5c8a", "#ffd166", "#ff99b8", "#c77dff", "#72efdd", "#ffffff"];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  for (let i = 0; i < 45; i++) {
+    const angle = (Math.PI * 2 * i) / 45;
+    const speed = 1.5 + Math.random() * 4;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color,
+      size: 2 + Math.random() * 2.5
+    });
+  }
+}
+
+function animateFireworks() {
+  if (fwCanvas.width > 0 && fwCanvas.height > 0) {
+    fwCtx.fillStyle = "rgba(8, 4, 14, 0.18)";
+    fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+    particles = particles.filter((p) => p.alpha > 0.02);
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.alpha *= 0.96;
+
+      fwCtx.globalAlpha = p.alpha;
+      fwCtx.fillStyle = p.color;
+      fwCtx.beginPath();
+      fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      fwCtx.fill();
+    });
+    fwCtx.globalAlpha = 1;
+  }
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+fwCanvas.addEventListener("click", (e) => {
+  resizeFwCanvas();
+  const rect = fwCanvas.getBoundingClientRect();
+  spawnFirework(e.clientX - rect.left, e.clientY - rect.top);
+});
+
+launchBtn.addEventListener("click", () => {
+  resizeFwCanvas();
+  if (autoFireworks) {
+    clearInterval(autoFireworks);
+    autoFireworks = null;
+    launchBtn.textContent = "🎆 Start Fireworks Show";
+  } else {
+    launchBtn.textContent = "✨ Fireworks Running (Tap Sky Too!)";
+    spawnFirework(fwCanvas.width * 0.5, fwCanvas.height * 0.4);
+    autoFireworks = setInterval(() => {
+      const rx = fwCanvas.width * (0.15 + Math.random() * 0.7);
+      const ry = fwCanvas.height * (0.15 + Math.random() * 0.5);
+      spawnFirework(rx, ry);
+    }, 650);
+  }
 });
