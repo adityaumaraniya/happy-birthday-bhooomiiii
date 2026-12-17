@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bhooomiiii 💗</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & Confetti CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Music (Put a file named music.mp3 in the same folder) -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Toggle Button -->
+  <button id="music-toggle" class="music-btn hidden" title="Toggle Music">🎵</button>
+
+  <!-- Ambient Floating Hearts Background -->
+  <div id="hearts-bg"></div>
+
+  <!-- ==================== INTRO SCREEN ==================== -->
+  <section id="intro-screen">
+    <div class="intro-card">
+      <p class="intro-tag">A Little Surprise For You</p>
+      <h1 class="intro-title">Happy Birthday <span>Bhooomiiii</span> 💗</h1>
+      <p class="intro-sub">I made a small corner of the internet just for us.</p>
+      <button id="enter-btn" class="cta-button">Click to Enter Our World 💕</button>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORLD ==================== -->
+  <main id="main-world" class="hidden">
+
+    <!-- 1. LIVE TIME TOGETHER COUNTER -->
+    <section class="section" id="counter-section">
+      <h2 class="section-title">Every Second With You ✨</h2>
+      <p class="section-subtitle">Time since our story began</p>
+      <div class="counter-grid">
+        <div class="time-box"><span id="days">0</span><label>Days</label></div>
+        <div class="time-box"><span id="hours">0</span><label>Hours</label></div>
+        <div class="time-box"><span id="minutes">0</span><label>Minutes</label></div>
+        <div class="time-box"><span id="seconds">0</span><label>Seconds</label></div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE BIRTHDAY CAKE -->
+    <section class="section" id="cake-section">
+      <h2 class="section-title">Make a Wish, Bhooomiiii 🎂</h2>
+      <p class="section-subtitle" id="cake-instruction">Click each candle—or blow into your mic—to blow them out!</p>
+
+      <div class="cake-wrapper">
+        <div class="candles" id="candles-container">
+          <div class="candle" data-lit="true"><div class="flame"></div></div>
+          <div class="candle" data-lit="true"><div class="flame"></div></div>
+          <div class="candle" data-lit="true"><div class="flame"></div></div>
+          <div class="candle" data-lit="true"><div class="flame"></div></div>
+          <div class="candle" data-lit="true"><div class="flame"></div></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="cake-controls">
+        <button id="mic-btn" class="secondary-btn">🎤 Use Mic to Blow</button>
+        <button id="relight-btn" class="secondary-btn hidden">🔥 Relight Candles</button>
+      </div>
+      <p id="wish-message" class="wish-message hidden">🎉 Yay! May all your wishes come true, Bhooomiiii! 💖</p>
+    </section>
+
+    <!-- 3. CLICK-TO-OPEN LOVE LETTER ENVELOPE -->
+    <section class="section" id="letter-section">
+      <h2 class="section-title">A Letter For You 💌</h2>
+      <p class="section-subtitle">Tap the envelope to open it</p>
+
+      <div class="envelope-wrapper" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-paper">
+          <div class="letter-content">
+            <h3>Dearest Bhooomiiii,</h3>
+            <p id="typewriter-text"></p>
+          </div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="heart-seal">❤️</div>
+      </div>
+    </section>
+
+    <!-- 4. FLIP-OVER POLAROID MEMORY WALL -->
+    <section class="section" id="memory-section">
+      <h2 class="section-title">Our Polaroid Wall 📸</h2>
+      <p class="section-subtitle">Click any photo to flip it and read the memory behind it</p>
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- Populated automatically from script.js -->
+      </div>
+    </section>
+
+    <!-- 5. REASONS I LOVE YOU JAR -->
+    <section class="section" id="jar-section">
+      <h2 class="section-title">Jar of Reasons I Love You 🫙</h2>
+      <p class="section-subtitle">Tap the jar to pull out a note</p>
+
+      <div class="jar-container">
+        <div class="jar" id="love-jar" title="Click me!">
+          <div class="jar-lid"></div>
+          <div class="jar-body">
+            <span class="jar-label">Open When<br/>You Smile 💕</span>
+            <div class="jar-hearts">💗 💖 💕 💓</div>
+          </div>
+        </div>
+
+        <div class="reason-card" id="reason-card">
+          <p id="reason-text">Tap the jar to reveal your first note ✨</p>
+          <span id="reason-counter" class="reason-counter">0 / 0 unlocked</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with all my heart for <span>Bhooomiiii</span> 💗</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
